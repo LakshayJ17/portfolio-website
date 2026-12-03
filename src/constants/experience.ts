@@ -7,7 +7,7 @@ export const experience: TimelineData[] = [
       {
         title: "Software Engineer at Ethara AI",
         description:
-          "Configuring code repositories for an LLM coding-agent evaluation harness, with Dockerfiles and setup that agents can work in, then running agent trajectories to evaluate the agents and trace each failure to the environment or the agent.",
+          "Setting up 150+ real GitHub pull requests as Harbor tasks, with Docker sandboxes where LLM coding agents work on the issue. Running each task several times per model to compare how different LLMs handle the same bug or feature, and reading OpenHands agent trajectories to find the step where each agent went wrong.",
       },
     ],
   },
