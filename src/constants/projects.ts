@@ -185,10 +185,10 @@ export const projects: Project[] = [
       "It runs entirely on free model tiers, and a report costs nothing to produce. It can be used from the command line, a local dashboard, a hosted web app or as an MCP server.",
     ],
     technologies: [
+      "Next.js",
       "Python",
       "FastAPI",
       "Pydantic",
-      "Next.js",
       "Qdrant",
       "SQLite",
       "MCP",
