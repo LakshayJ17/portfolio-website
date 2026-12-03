@@ -20,7 +20,7 @@ export default function Home() {
         <Subheading>
           I&apos;m a software developer. I build full-stack web apps with React,
           Next.js and Node.js, and AI tools on top of LLMs, RAG and agents. I
-          currently work at Ethara AI as a software engineer, setting up the
+          was most recently a software engineer at Ethara AI, setting up the
           environments that LLM coding agents are evaluated in.
         </Subheading>
         <div className="flex m-4">

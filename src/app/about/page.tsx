@@ -25,7 +25,7 @@ export default function AboutPage() {
                         I&apos;m a software developer who works across the stack, mostly with
                         React, Next.js, Node.js and PostgreSQL. Most of my recent projects use
                         LLMs, like document Q&amp;A with citations and a multi-agent research
-                        tool. I currently work at Ethara AI as a software engineer, setting up
+                        tool. I was most recently a software engineer at Ethara AI, setting up
                         the environments that LLM coding agents are evaluated in.
                     </Subheading>
 

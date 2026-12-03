@@ -2,12 +2,12 @@ import type { TimelineData } from "@/components/timeline";
 
 export const experience: TimelineData[] = [
   {
-    title: "Jul'26 - Present",
+    title: "Jul'26 - Dec'26",
     content: [
       {
         title: "Software Engineer at Ethara AI",
         description:
-          "Setting up 150+ real GitHub pull requests as Harbor tasks, with Docker sandboxes where LLM coding agents work on the issue. Running each task several times per model to compare how different LLMs handle the same bug or feature, and reading OpenHands agent trajectories to find the step where each agent went wrong.",
+          "Set up 150+ real GitHub pull requests as Harbor tasks, with Docker sandboxes where LLM coding agents worked on the issue. Ran each task several times per model to compare how different LLMs handled the same bug or feature, and read OpenHands agent trajectories to find the step where each agent went wrong.",
       },
     ],
   },
