@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogs = await getBlogs();
 
   return [
-    ...["", "/about", "/projects", "/blog", "/contact"].map((path) => ({ url: `${site.url}${path}` })),
+    ...["", "/about", "/experience", "/projects", "/blog", "/contact"].map((path) => ({ url: `${site.url}${path}` })),
     ...featuredProjects.map((project) => ({ url: `${site.url}/projects/${project.slug}` })),
     ...blogs.map((blog) => {
       const date = parseDate(blog.date);

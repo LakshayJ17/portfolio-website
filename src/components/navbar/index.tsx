@@ -16,6 +16,7 @@ import { IconMenu2, IconX } from "@tabler/icons-react";
 export const Navbar = () => {
     const navItems = [
         { title: "About", href: "/about" },
+        { title: "Experience", href: "/experience" },
         { title: "Projects", href: "/projects" },
         { title: "Contact", href: "/contact" },
         { title: "Blog", href: "/blog" },
