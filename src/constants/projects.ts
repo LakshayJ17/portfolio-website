@@ -198,8 +198,8 @@ export const projects: Project[] = [
     description:
       "A multi-agent system that researches a company and its competitors and checks every fact against its source.",
     overview: [
-      "Resurge does company and competitor research. Give it a company name, and 23 AI agents find its competitors, research them on the public web, check every claim against its source, and deliver a report page, a PDF, a slide deck and a chat that answers follow-up questions.",
-      "It runs entirely on free model tiers, and a report costs nothing to produce. It can be used from the command line or the hosted web app.",
+      "Resurge does company and competitor research. Give it a company name, and a 7-stage pipeline of 16 roles, three of them AI agents, finds its competitors, researches them on the public web, checks every claim against its source, and delivers a report page, a PDF, a slide deck and a chat that answers follow-up questions.",
+      "It runs entirely on free model tiers, and a report costs nothing to produce. Recent test runs scored 86 to 90 out of 100 on its own quality score, with 92 to 96% of facts verified. It can be used from the command line or the hosted web app.",
     ],
     technologies: [
       "Next.js",
@@ -219,15 +219,16 @@ export const projects: Project[] = [
       {
         heading: "How a report gets made",
         body: [
-          "The agents are organised into 10 departments. A Market Scout finds the competitors, a Research Strategist plans questions for each one, and four researchers search the web, fetch pages and pull out claims, each with an exact quote from its source.",
-          "Analysts then build profiles, pricing tables, a feature matrix and an action plan from verified facts only, and a QA Reviewer sends weak sections, risks and battlecards back for another pass. The stages run as a LangGraph graph that saves progress after every step, so an interrupted run picks up where it stopped. After every run, a retrospective turns failures into lessons and updates which models and sources to trust.",
+          "A report goes through 7 stages: scoping, research, focus, analysis, risks and battlecards, reporting and learning. 16 roles do the work: three are AI agents, eleven are one checked AI call each, and two are plain code. A role can run many times, so a run makes about 40 to 100 AI calls.",
+          "The Competitor Finder (an agent) picks the competitors. One Research Agent per company decides what to search, which pages to read and when to stop, and a Fact Extractor pulls out claims, each with an exact quote from its source. After research, the Coordinator (an agent) picks the empty topics that matter most to the reader and sends those Research Agents back for a focused round.",
+          "Analysts then build profiles, pricing tables, a feature matrix and an action plan from verified facts only, and a Reviewer sends a weak draft, risks or battlecards back for one rewrite. Code sets every limit: agent steps, searches, pages and AI calls. The stages run as a LangGraph graph that saves progress after every step, so an interrupted run picks up where it stopped. After every run, the Run Reviewer turns failures into lessons and updates which models and sources to trust.",
         ],
         image: shot("resurge", "02-pipeline.jpg", "Resurge pipeline diagram", "The pipeline, from the request to the finished report."),
       },
       {
         heading: "Every fact is checked",
         body: [
-          "Code first confirms that each quote really appears on the page. Then a fact checker from a different model family re-reads the source, and each fact that survives gets a confidence score. Claims that fail never reach the report.",
+          "The Rule Checker (code) first confirms that each quote really appears on the page. Then a Fact Checker from a different model family re-reads the source, and each fact that survives gets a confidence score. Claims that fail never reach the report.",
           "The Evidence page lists every fact with its quote and source. The chat answers only from those facts, with citations, and says so when the research doesn't cover a question.",
         ],
         image: shot("resurge", "04-evidence.jpg", "The Evidence page of a Resurge report", "The Evidence page of the demo report. Every company and number in the demo is fictional."),
@@ -252,7 +253,7 @@ export const projects: Project[] = [
         heading: "Ready for the meeting",
         body: [
           "Every report comes with a one-page meeting brief and a share link that opens without an account. A report can be refreshed later to show what changed, and a company with no clear competitors still gets a report on itself.",
-          "For public companies, an investor view adds revenue, margins and free cash flow from SEC EDGAR, EU and UK filings and Wikidata. Users can rate reports, and a Client Success agent turns those ratings into preferences that shape the next report.",
+          "For public companies, an investor view adds revenue, margins and free cash flow from SEC EDGAR, EU and UK filings and Wikidata. Users can rate reports, and the Brief Writer turns those ratings into preferences that shape the next report.",
         ],
         image: shot("resurge", "11-sample.jpg", "The Resurge sample report on NVIDIA", "The public sample report on NVIDIA: 58 of 61 facts verified."),
       },
@@ -266,14 +267,15 @@ export const projects: Project[] = [
       shot("resurge", "10-pdf.jpg", "The Resurge PDF report section", "Every report also comes as a PDF."),
     ],
     features: [
-      "23 agents in 10 departments, run as a LangGraph graph that saves progress so interrupted runs resume",
+      "16 roles in 7 stages, three of them AI agents, run as a LangGraph graph that saves progress so interrupted runs resume",
+      "A Coordinator agent that sends Research Agents back for the gaps that matter most to the reader",
       "Every fact grounded in a verbatim source quote, cross-checked by a different model family, and scored for confidence",
       "LLM gateway that routes across free tiers (Groq, Gemini, OpenRouter, Mistral, Ollama and more) with rate-limit-aware failover, caching and JSON repair",
-      "QA reviewer that sends weak analysis, risks and battlecards back for revision before anything is published",
+      "A Reviewer that sends weak analysis, risks and battlecards back for one rewrite before anything is published",
       "Prompt-injection defences: Prompt Guard 2, hidden-text removal, nonce fences and PII redaction",
       "Every report comes as a web page, a PDF, a PowerPoint deck and JSON, plus a meeting brief and a share link",
       "RAG chat over finished research with hybrid retrieval and cited answers",
-      "Four feedback loops update model reputations, source reliability and agent playbooks after every run",
+      "After every run, lessons and quality scores update model reputations, source reliability and each role's playbook",
       "Investor view with revenue, margins and cash flow from SEC EDGAR, EU and UK filings and Wikidata",
       "Report ratings that tailor later reports, and refreshes that show what changed",
       "Use it from the command line or the hosted web app, with an admin dashboard for live status and model health",
