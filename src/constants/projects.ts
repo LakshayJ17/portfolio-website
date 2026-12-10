@@ -198,7 +198,7 @@ export const projects: Project[] = [
     description:
       "A multi-agent system that researches a company and its competitors and checks every fact against its source.",
     overview: [
-      "Resurge does company and competitor research. Give it a company name, and a 7-stage pipeline of 16 roles, three of them AI agents, finds its competitors, researches them on the public web, checks every claim against its source, and delivers a report page, a PDF, a slide deck and a chat that answers follow-up questions.",
+      "Resurge does company and competitor research. Give it a company name, and a 6-stage pipeline of 13 roles, three of them AI agents, finds its competitors, researches them on the public web, checks every claim against its source, and delivers a report page, a PDF, a slide deck and a chat that answers follow-up questions.",
       "It runs entirely on free model tiers, and a report costs nothing to produce. Recent test runs scored 86 to 90 out of 100 on its own quality score, with 92 to 96% of facts verified. It can be used from the command line or the hosted web app.",
     ],
     technologies: [
@@ -211,7 +211,6 @@ export const projects: Project[] = [
       "SQLite",
       "Groq",
       "Gemini",
-      "Ollama",
     ],
     githubUrl: "https://github.com/LakshayJ17/resurge",
     liveUrl: "https://resurge.bylakshayjain.online",
@@ -219,8 +218,8 @@ export const projects: Project[] = [
       {
         heading: "How a report gets made",
         body: [
-          "A report goes through 7 stages: scoping, research, focus, analysis, risks and battlecards, reporting and learning. 16 roles do the work: three are AI agents, eleven are one checked AI call each, and two are plain code. A role can run many times, so a run makes about 40 to 100 AI calls.",
-          "The Competitor Finder (an agent) picks the competitors. One Research Agent per company decides what to search, which pages to read and when to stop, and a Fact Extractor pulls out claims, each with an exact quote from its source. After research, the Coordinator (an agent) picks the empty topics that matter most to the reader and sends those Research Agents back for a focused round.",
+          "A report goes through 6 stages: scoping, research, analysis, risks and battlecards, reporting and learning. 13 roles do the work: three are AI agents and ten are one checked AI call each; plain code does the checks, the plan and the report build. A role can run many times, so a run makes about 40 to 100 AI calls.",
+          "The Competitor Finder (an agent) picks the competitors. One Research Agent per company decides what to search, which pages to read and when to stop, and a Fact Extractor pulls out claims, each with an exact quote from its source. After research, a code rule picks the empty topics that matter most to the reader and sends those Research Agents back for a focused round.",
           "Analysts then build profiles, pricing tables, a feature matrix and an action plan from verified facts only, and a Reviewer sends a weak draft, risks or battlecards back for one rewrite. Code sets every limit: agent steps, searches, pages and AI calls. The stages run as a LangGraph graph that saves progress after every step, so an interrupted run picks up where it stopped. After every run, the Run Reviewer turns failures into lessons and updates which models and sources to trust.",
         ],
         image: shot("resurge", "02-pipeline.jpg", "Resurge pipeline diagram", "The pipeline, from the request to the finished report."),
@@ -236,7 +235,7 @@ export const projects: Project[] = [
       {
         heading: "Free to run",
         body: [
-          "An LLM gateway spreads calls across the free tiers of Groq, Google AI Studio, OpenRouter, Mistral, NVIDIA NIM, Cloudflare and Cerebras, or a local Ollama model. It tracks quotas, fails over when a provider hits its limit, caches responses and repairs broken JSON.",
+          "An LLM gateway spreads calls across the free tiers of Groq, Google AI Studio and OpenRouter. It tracks quotas, fails over when a provider hits its limit, caches responses and repairs broken JSON.",
           "Search needs no keys either. It uses a free hosted MCP search server and the Hacker News, Wikipedia and GitHub APIs.",
         ],
         image: shot("resurge", "05-pricing.jpg", "Pricing comparison in a Resurge report", "Pricing compared across competitors. A price only appears when a cited fact contains it."),
@@ -267,10 +266,10 @@ export const projects: Project[] = [
       shot("resurge", "10-pdf.jpg", "The Resurge PDF report section", "Every report also comes as a PDF."),
     ],
     features: [
-      "16 roles in 7 stages, three of them AI agents, run as a LangGraph graph that saves progress so interrupted runs resume",
-      "A Coordinator agent that sends Research Agents back for the gaps that matter most to the reader",
+      "13 roles in 6 stages, three of them AI agents, run as a LangGraph graph that saves progress so interrupted runs resume",
+      "A focused second round that sends Research Agents back for the gaps that matter most to the reader",
       "Every fact grounded in a verbatim source quote, cross-checked by a different model family, and scored for confidence",
-      "LLM gateway that routes across free tiers (Groq, Gemini, OpenRouter, Mistral, Ollama and more) with rate-limit-aware failover, caching and JSON repair",
+      "LLM gateway that routes across free tiers (Groq, Gemini and OpenRouter) with rate-limit-aware failover, caching and JSON repair",
       "A Reviewer that sends weak analysis, risks and battlecards back for one rewrite before anything is published",
       "Prompt-injection defences: Prompt Guard 2, hidden-text removal, nonce fences and PII redaction",
       "Every report comes as a web page, a PDF, a PowerPoint deck and JSON, plus a meeting brief and a share link",
